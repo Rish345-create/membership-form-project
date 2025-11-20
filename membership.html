@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Membership Registration</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background-color: #eef2f5;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial, sans-serif;
+    }
+
+    .container {
+      width: 420px;
+      padding: 30px;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 6px 25px rgba(0,0,0,0.12);
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      font-size: 26px;
+      color: #2d2d2d;
+    }
+
+    form label {
+      display: block;
+      font-size: 14px;
+      margin: 10px 0 5px;
+      color: #444;
+    }
+
+    form input,
+    form select,
+    textarea {
+      width: 100%;
+      padding: 12px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+      margin-bottom: 10px;
+      transition: 0.2s;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: #4caf50;
+      box-shadow: 0 0 5px rgba(76, 175, 80, 0.3);
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      background-color: #4caf50;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      color: white;
+      font-size: 16px;
+      margin-top: 10px;
+      transition: 0.2s;
+    }
+
+    button:hover {
+      background-color: #43a047;
+    }
+
+    .terms {
+      font-size: 13px;
+      margin-top: 5px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .terms input {
+      width: auto;
+    }
+
+    /* ---------- Big Popup Modal ---------- */
+    .modal-bg {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-box {
+      width: 400px;
+      padding: 30px;
+      background: white;
+      border-radius: 12px;
+      text-align: center;
+      animation: pop 0.3s ease-out;
+    }
+
+    @keyframes pop {
+      from { transform: scale(0.5); opacity: 0; }
+      to   { transform: scale(1); opacity: 1; }
+    }
+
+    .modal-box h3 {
+      font-size: 22px;
+      margin-bottom: 10px;
+      color: #2e7d32;
+    }
+
+    .modal-box p {
+      font-size: 15px;
+      line-height: 1.5;
+      color: #444;
+    }
+
+    .close-btn {
+      margin-top: 20px;
+      padding: 10px 20px;
+      background: #388e3c;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <h2>Membership Registration</h2>
+
+    <form id="signup-form">
+
+      <label>Full Name</label>
+      <input type="text" id="name" required>
+
+      <label>Email Address</label>
+      <input type="email" id="email" required>
+
+      <label>Phone Number</label>
+      <input type="text" id="phone" required>
+
+      <label>Date of Birth</label>
+      <input type="date" id="dob" required>
+
+      <label>Gender</label>
+      <select id="gender" required>
+        <option value="" disabled selected>Select Gender</option>
+        <option>Female</option>
+        <option>Male</option>
+        <option>Other</option>
+      </select>
+
+      <label>Membership Type</label>
+      <select id="type" required>
+        <option value="" disabled selected>Select Type</option>
+        <option>Basic</option>
+        <option>Premium</option>
+        <option>Platinum</option>
+      </select>
+
+      <label>Address</label>
+      <textarea id="address" rows="3" required></textarea>
+
+      <label>Password</label>
+      <input type="password" id="password" required>
+
+      <label>Confirm Password</label>
+      <input type="password" id="confirmPassword" required>
+
+      <div class="terms">
+        <input type="checkbox" id="terms" required>
+        <span>I agree to the Terms & Conditions</span>
+      </div>
+
+      <button type="submit">Register</button>
+    </form>
+  </div>
+
+  <!-- ---------- Popup Modal ---------- -->
+  <div class="modal-bg" id="modal">
+    <div class="modal-box">
+      <h3>Registration Successful 🎉</h3>
+      <p>
+        Thank you for joining our membership program!  
+        Your form has been successfully submitted.
+      </p>
+      <button class="close-btn" onclick="closeModal()">Close</button>
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById("signup-form");
+    const modal = document.getElementById("modal");
+
+    form.addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      const password = document.getElementById("password").value;
+      const confirmPassword = document.getElementById("confirmPassword").value;
+
+      if (password !== confirmPassword) {
+        alert("Passwords do not match!");
+        return;
+      }
+
+      // Show big popup
+      modal.style.display = "flex";
+
+      form.reset();
+    });
+
+    function closeModal() {
+      modal.style.display = "none";
+    }
+  </script>
+
+</body>
+</html>
